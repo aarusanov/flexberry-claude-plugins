@@ -35,8 +35,6 @@ See the plugin's own [README](./plugins/flexberry-devkit/README.md) for skill-by
 plugins/flexberry-devkit/           the plugin (skills + docs + manifest)
 ```
 
-Contributing guidance for this repo lives in [`CLAUDE.md`](./CLAUDE.md).
-
 ## License
 
 MIT — see [LICENSE](./LICENSE).
