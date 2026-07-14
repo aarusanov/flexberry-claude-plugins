@@ -1,0 +1,5 @@
+# inheritances/БазовыйКласс-ДочернийКласс.yml — Inheritance
+parentClassName: БазовыйКласс
+childClassName: ДочернийКласс
+nameStr: БазовыйКласс -> ДочернийКласс
+description: Наследование от базового класса

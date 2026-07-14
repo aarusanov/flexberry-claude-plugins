@@ -1,0 +1,5 @@
+# realizations/IИнтерфейс-Реализация.yml — Interface realization
+parentClassName: IИнтерфейс
+childClassName: Реализация
+nameStr: IИнтерфейс -> Реализация
+description: Реализация интерфейса

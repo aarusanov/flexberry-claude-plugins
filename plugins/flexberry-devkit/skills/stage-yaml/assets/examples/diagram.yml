@@ -1,0 +1,45 @@
+# systems/СистемаДанные/diagrams/ДиаграммаКлассов1.yml — Diagram with primitives
+name: ДиаграммаКлассов1
+description: Основная диаграмма классов
+diagramType: CAD
+primitives:
+  # Rect primitive — class box
+  - type: CADClass
+    caseName: Клиент
+    x: 100
+    y: 100
+    width: 200
+    height: 120
+  # Rect primitive — second class box
+  - type: CADClass
+    caseName: Заказ
+    x: 450
+    y: 100
+    width: 180
+    height: 100
+  # Connector primitive — association line between classes
+  - type: Association
+    caseName: Клиент_Заказ
+    startPrimitive: Клиент
+    endPrimitive: Заказ
+    points:
+      - x: 300
+        y: 160
+      - x: 450
+        y: 160
+  # Note attached to a class
+  - type: Note
+    caseName: Примечание1
+    x: 100
+    y: 300
+    width: 200
+    height: 60
+  # Note connector (line from note to element)
+  - type: NoteConnector
+    startPrimitive: Примечание1
+    endPrimitive: Клиент
+    points:
+      - x: 200
+        y: 300
+      - x: 200
+        y: 220

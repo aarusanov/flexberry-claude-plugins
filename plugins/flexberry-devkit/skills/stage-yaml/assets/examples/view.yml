@@ -1,0 +1,13 @@
+# classes/Клиент/views/КлиентL.yml — List view
+name: КлиентL
+description: Список клиентов
+properties:
+  - name: ФИО
+    caption: ФИО
+  - name: Email
+    caption: Email
+  - name: Баланс
+    caption: Баланс
+# Omitted defaults for properties: visible=true, isMaster=false,
+#   lookupType="standard", path="", masterPropertyName="",
+#   masterCustomizationString=""

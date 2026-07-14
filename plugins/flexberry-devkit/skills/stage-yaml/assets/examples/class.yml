@@ -1,0 +1,39 @@
+# classes/Клиент/class.yml — Full class with attributes, methods, form views
+name: Клиент
+nameStr: Клиент
+stereotype: implementation
+description: Класс клиента
+stored: true              # Default, could be omitted
+storage: КЛИЕНТ
+publishName: Клиент
+packet: Данные
+namespacePostfix: .Objects
+attributes:
+  - name: ФИО
+    type: string
+    description: Фамилия Имя Отчество
+  - name: Дата рождения
+    type: DateTime
+    isNullable: true
+  - name: Email
+    type: string
+    notStored: true
+  - name: Баланс
+    type: decimal
+    defaultValue: "0"
+    isNullable: true
+methods:
+  - name: РассчитатьБаланс
+    returnType: decimal
+    paramsStr: string категория
+    description: Рассчитывает баланс клиента
+formViews:
+  - name: КлиентE
+    viewName: КлиентE
+  - name: КлиентL
+    viewName: КлиентL
+# Omitted defaults: trim=true, autoAltered=true, pbCustomAttributes=true,
+#   pbMembers=true, pbGetViewsForForm=true, standartDesktop=true,
+#   businessServerEvents="OnAllEvents", accessType="none",
+#   writeMode="Synchronous", expandOperations="False",
+#   and many more boolean flags defaulting to false

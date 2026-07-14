@@ -1,0 +1,21 @@
+# type-maps/cs.yml — C# type map (current format with entries: wrapper)
+entries:
+  bool:
+    typeName: System.Boolean
+  DateTime:
+    typeName: System.DateTime
+  decimal:
+    typeName: System.Decimal
+  int:
+    typeName: System.Int32
+  string:
+    typeName: System.String
+  NullableDateTime:
+    typeName: ICSSoft.STORMNET.UserDataTypes.NullableDateTime
+    assemblyDllName: ICSSoft.STORMNET.UserDataTypes.dll
+  NullableInt:
+    typeName: ICSSoft.STORMNET.UserDataTypes.NullableInt
+    assemblyDllName: ICSSoft.STORMNET.UserDataTypes.dll
+  WebFile:
+    typeName: ICSSoft.STORMNET.UserDataTypes.WebFile
+    assemblyDllName: ICSSoft.STORMNET.UserDataTypes.dll

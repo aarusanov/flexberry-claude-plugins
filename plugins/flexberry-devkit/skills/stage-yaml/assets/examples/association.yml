@@ -1,0 +1,15 @@
+# associations/Клиент-Заказ-Клиент-Заказ.yml — Association
+# Note: type field is OMITTED for plain associations (defaults to "Association")
+startClassName: Клиент
+endClassName: Заказ
+startRole: Заказ
+endRole: Клиент
+startMultiplicity: "*"
+endMultiplicity: 1
+# Omitted defaults: startRoleStored=true, endRoleStored=true,
+#   startRoleAccessModifier="Public", endRoleAccessModifier="Public",
+#   storage="", startRolePublishName="", endRolePublishName="",
+#   autoStoreMasterDisabled=false, typeUsage="",
+#   autoGenerateTypeUsage=true, pbMasterCustomAttributes=true,
+#   pbMasterGetStart=true, pbMasterSetStart=true,
+#   pbMasterGetEnd=true, pbMasterSetEnd=true

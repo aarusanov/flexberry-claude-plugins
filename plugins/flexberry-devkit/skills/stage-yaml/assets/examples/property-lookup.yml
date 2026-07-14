@@ -1,0 +1,10 @@
+# classes/ОборудованиеE/property-lookup.yml — Property lookup configuration
+lookups:
+  - propertyName: Тип
+    containerName: ТипОборудованияL
+  - propertyName: Статус
+    containerName: СтатусОборудованияL
+  - propertyName: Ответственный
+    containerName: СотрудникL
+  - propertyName: Модель
+    containerName: МодельОборудованияL

@@ -1,0 +1,15 @@
+# stage.yml — Root Stage properties (only non-default values shown)
+name: MyProductStage
+company: MyCompany
+product: MyProduct
+dataObjectNameSpace: MyCompany.MyProduct.Objects
+sourceCodeCSPath: ./src
+sqlPath: ./sql
+defaultBaseClass: DataObject
+defaultDetailArrayClass: DetailArray
+connectionString: Server=localhost;Database=MyDB;Trusted_Connection=true
+auditEnabled: true
+# Omitted defaults: description="", copyright="", version="",
+#   oracleConnectionString="", postgreConnectionString="",
+#   isAuditDatabaseLocal=true, isReportDatabaseLocal=false,
+#   doNotDeleteExtraTables=false, defaultWriteMode="Synchronous"

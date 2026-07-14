@@ -1,0 +1,11 @@
+# associations/Заказ-ЗаказСтрока-ЗаказСтрока-Заказ.yml — Aggregation
+type: Aggregation
+startClassName: Заказ
+endClassName: ЗаказСтрока
+startRole: ЗаказСтрока
+endRole: Заказ
+startMultiplicity: "*"
+endMultiplicity: 1
+detailTypeUsage: ЗаказСтрока
+endRoleStored: false
+# Note: Aggregations add detailTypeUsage and pbAggregatorCustomAttributes

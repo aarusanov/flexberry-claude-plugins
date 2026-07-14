@@ -1,0 +1,6 @@
+# manifest.yml — Archive metadata (always present in valid .fdy)
+formatVersion: '1.0'
+format: fdy
+tool: Flexberry Designer Enterprise
+stageName: MyProductStage
+createdAt: 2025-06-04T12:00:00Z
