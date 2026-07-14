@@ -1,6 +1,6 @@
 # flexberry-devkit
 
-A [Claude Code](https://code.claude.com/docs/en/plugins) plugin that takes Flexberry Stage YAML metadata all the way to a running application. Three skills form one pipeline.
+A [Claude Code](https://code.claude.com/docs/en/plugins) plugin that takes Flexberry Stage YAML metadata all the way to a running application.
 
 ## Skills
 
@@ -12,16 +12,6 @@ A compile-like fix→validate loop. Point it at a directory of Stage YAML; it dr
 
 ### scaffold-app
 Generates a NextJS frontend + .NET backend application from scriban templates via the `flexberry` CLI's AppScaffolding pipeline. Orchestrates template download/extraction and scriban generation.
-
-## Pipeline
-
-```
-stage-yaml       author / edit .fdy metadata
-     ↓
-validate-stage   fix→validate until 0 Errors
-     ↓
-scaffold-app     generate NextJS + .NET app
-```
 
 ## Prerequisites
 
