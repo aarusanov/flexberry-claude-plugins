@@ -1,38 +1,33 @@
 # Flexberry Claude Code Plugins
 
-A [Claude Code](https://code.claude.com/docs/en/plugins) plugin marketplace from the Flexberry platform. It ships **`flexberry-devkit`** — a toolkit that takes Flexberry Stage YAML metadata all the way to a running application.
+A [Claude Code](https://code.claude.com/docs/en/plugins) plugin marketplace from the Flexberry platform — a growing collection of plugins for working with Flexberry Stage YAML metadata and the `flexberry` CLI, from authoring metadata to generating running applications.
 
-## Plugin: `flexberry-devkit`
+## Plugins
 
-Three skills that form the Flexberry development pipeline:
-
-| Skill | What it does |
+| Plugin | Description |
 |---|---|
-| `stage-yaml` | Canonical reference for the Stage YAML / `.fdy` format. Read, edit, validate the format of, and generate Flexberry metadata. |
-| `validate-stage` | Compile-like fix→validate loop that drives a directory of Stage YAML to zero errors. |
-| `scaffold-app` | Generate a NextJS frontend + .NET backend application from a configured stage via the `flexberry` CLI. |
+| [`flexberry-devkit`](./plugins/flexberry-devkit/README.md) | Author, validate, and scaffold Flexberry applications from Stage YAML metadata. Skills: `stage-yaml`, `validate-stage`, `scaffold-app`. |
 
-Pipeline: **stage-yaml → validate-stage → scaffold-app**.
-
-## Prerequisites
-
-- The **`flexberry` CLI** installed and on `PATH` (`flexberry --version`). Required by `validate-stage` and `scaffold-app`.
-- `stage-yaml` needs only the files you are editing — no CLI.
+Additional plugins may be added over time; each lives under `plugins/<name>/` with its own README and is listed in `.claude-plugin/marketplace.json`.
 
 ## Install
+
+Add the marketplace, then install a plugin:
 
 ```
 /plugin marketplace add Flexberry/flexberry-claude-plugins
 /plugin install flexberry-devkit@flexberry-claude-plugins
 ```
 
-See the plugin's own [README](./plugins/flexberry-devkit/README.md) for skill-by-skill detail.
+## Prerequisites
+
+- The **`flexberry` CLI** on `PATH` (`flexberry --version`) for skills that drive validation or code generation. See each plugin's README for its specific requirements.
 
 ## Repository layout
 
 ```
-.claude-plugin/marketplace.json     marketplace manifest
-plugins/flexberry-devkit/           the plugin (skills + docs + manifest)
+.claude-plugin/marketplace.json     marketplace manifest (lists all plugins)
+plugins/<plugin>/                   one directory per plugin (skills, docs, manifest)
 ```
 
 ## License
