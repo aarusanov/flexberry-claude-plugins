@@ -1,45 +1,36 @@
 # systems/СистемаДанные/diagrams/ДиаграммаКлассов1.yml — Diagram with primitives
+diagramType: CAD
 name: ДиаграммаКлассов1
 description: Основная диаграмма классов
-diagramType: CAD
 primitives:
-  # Rect primitive — class box
+  # Rect primitive — class box.
+  # position/size are scalar "<X>, <Y>" / "<W>, <H>" (NOT flat x/y/width/height).
   - type: CADClass
     caseName: Клиент
-    x: 100
-    y: 100
-    width: 200
-    height: 120
+    position: 100, 100
+    size: 200, 120
   # Rect primitive — second class box
   - type: CADClass
     caseName: Заказ
-    x: 450
-    y: 100
-    width: 180
-    height: 100
-  # Connector primitive — association line between classes
+    position: 450, 100
+    size: 180, 100
+  # Connector primitive — association line between classes.
+  # Endpoints are encoded inside caseName by ConnectorKeyHelper:
+  #   <startPrimRef>-<endPrimRef>-<startRole>-<endRole>  (empty roles = literal "0").
+  # There are no startPrimitive/endPrimitive fields. Waypoints are scalar "<X>, <Y>".
   - type: Association
-    caseName: Клиент_Заказ
-    startPrimitive: Клиент
-    endPrimitive: Заказ
+    caseName: Клиент-Заказ-Заказ-Клиент
     points:
-      - x: 300
-        y: 160
-      - x: 450
-        y: 160
-  # Note attached to a class
+      - 300, 160
+      - 450, 160
+  # Note attached to a class (Rect primitive)
   - type: Note
     caseName: Примечание1
-    x: 100
-    y: 300
-    width: 200
-    height: 60
-  # Note connector (line from note to element)
+    position: 100, 300
+    size: 200, 60
+  # Note connector (line from note to element) — endpoint encoded in caseName
   - type: NoteConnector
-    startPrimitive: Примечание1
-    endPrimitive: Клиент
+    caseName: Note@100,300-Клиент
     points:
-      - x: 200
-        y: 300
-      - x: 200
-        y: 220
+      - 200, 300
+      - 200, 220

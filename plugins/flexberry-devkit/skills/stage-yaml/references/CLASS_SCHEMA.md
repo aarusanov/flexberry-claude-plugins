@@ -6,7 +6,6 @@ The class definition file. Maps to `ClassYamlModel`.
 
 ```yaml
 name: Класс1
-nameStr: Класс1
 stereotype: implementation
 description: Описание класса
 storage: КЛАСС1
@@ -30,59 +29,61 @@ formViews:
 
 ### ClassYamlModel — All Properties
 
+`#` equals the real `[YamlMember(Order = N)]` value. Order 44–46 are unused in the current model.
+
 | # | Property | Type | Default | Description |
 |---|----------|------|---------|-------------|
 | 1 | name | string | `""` | Class name (business key) |
-| 2 | nameStr | string | `""` | String representation of name |
-| 3 | stereotype | string | `""` | Class stereotype (e.g., "implementation") |
-| 4 | description | string | `""` | Description |
-| 5 | stored | bool | `true` | Persist in database |
-| 6 | caption | string | `""` | Display caption |
-| 7 | storage | string | `""` | Database table/storage name |
-| 8 | publishName | string | `""` | OData publish name |
-| 9 | primaryKeyStorage | string | `""` | Primary key storage name |
-| 10 | loadingOrder | string | `""` | Loading order expression |
-| 11 | storeInstancesInType | string | `""` | Store instances in type |
-| 12 | packet | string | `""` | Package name |
-| 13 | namespacePostfix | string | `""` | Namespace postfix |
-| 14 | trim | bool | `true` | Trim string values |
-| 15 | onlyShowSelectedValue | bool | `false` | Show only selected value |
-| 16 | autoAltered | bool | `true` | Auto-altered class |
-| 17 | pbCustomAttributes | bool | `true` | Generate custom attributes |
-| 18 | pbMembers | bool | `true` | Generate members |
-| 19 | pbGetViewsForForm | bool | `true` | Get views for form |
-| 20 | generateDependedForm | bool | `false` | Generate dependent form |
-| 21 | fixDependedForm | bool | `false` | Fix dependent form |
-| 22 | standartDesktop | bool | `true` | Standard desktop |
-| 23 | hierarchicalMaster | string | `""` | Hierarchical master property |
-| 24 | businessServerClass | string | `""` | Business server class name |
-| 25 | businessServerEvents | string | `"OnAllEvents"` | Business server events |
-| 26 | scriptName | string | `""` | Script name |
-| 29 | listFormOperationsStr | string | `""` | List form operations |
-| 30 | editFormOperationsStr | string | `""` | Edit form operations |
-| 31 | expandOperations | string | `"False"` | Expand operations |
-| 32 | accessType | string | `"none"` | Access type: none, this, thisAndDetails, all |
-| 33 | disableAllRightChecks | bool | `false` | Disable all right checks |
-| 34 | auditEnabled | bool | `false` | Enable audit for class |
-| 35 | addAuditFields | bool | `false` | Add audit fields |
-| 36 | useDefaultView | bool | `false` | Use default view |
-| 37 | insertAudit | bool | `false` | Audit inserts |
-| 38 | insertAuditViewName | string | `"AuditView"` | Insert audit view name |
-| 39 | deleteAudit | bool | `false` | Audit deletes |
-| 40 | deleteAuditViewName | string | `"AuditView"` | Delete audit view name |
-| 41 | updateAudit | bool | `false` | Audit updates |
-| 42 | updateAuditViewName | string | `"AuditView"` | Update audit view name |
-| 43 | selectAudit | bool | `false` | Audit selects |
-| 44 | selectAuditViewName | string | `"AuditView"` | Select audit view name |
-| 45 | formUrl | string | `""` | Form URL |
-| 46 | writeMode | string | `"Synchronous"` | Write mode |
-| 47 | auditConnectionStringName | string | `""` | Audit connection string name |
-| 48 | auditWinServiceUrl | string | `""` | Audit Windows service URL |
-| 49 | writeSessions | bool | `false` | Write sessions |
-| 50 | attributes | List\<AttributeYamlModel\> | `[]` | Class attributes |
-| 51 | methods | List\<MethodYamlModel\> | `[]` | Class methods |
-| 52 | formViews | List\<FormViewYamlModel\> | `[]` | Form-view mappings |
-| 53 | classStorageTypes | List\<ClassStorageTypeYamlModel\> | `[]` | Storage type definitions |
+| 2 | stereotype | string | `""` | Class stereotype (e.g., "implementation") |
+| 3 | description | string | `""` | Description |
+| 4 | stored | bool | `true` | Persist in database |
+| 5 | caption | string | `""` | Display caption |
+| 6 | storage | string | `""` | Database table/storage name |
+| 7 | publishName | string | `""` | OData publish name |
+| 8 | primaryKeyStorage | string | `""` | Primary key storage name |
+| 9 | loadingOrder | string | `""` | Loading order expression |
+| 10 | storeInstancesInType | string | `""` | Store instances in type |
+| 11 | packet | string | `""` | Package name |
+| 12 | namespacePostfix | string | `""` | Namespace postfix |
+| 13 | trim | bool | `true` | Trim string values |
+| 14 | onlyShowSelectedValue | bool | `false` | Show only selected value |
+| 15 | autoAltered | bool | `true` | Auto-altered class |
+| 16 | pbCustomAttributes | bool | `true` | Generate custom attributes |
+| 17 | pbMembers | bool | `true` | Generate members |
+| 18 | pbGetViewsForForm | bool | `true` | Get views for form |
+| 19 | generateDependedForm | bool | `false` | Generate dependent form |
+| 20 | fixDependedForm | bool | `false` | Fix dependent form |
+| 21 | standartDesktop | bool | `true` | Standard desktop |
+| 22 | hierarchicalMaster | string | `""` | Hierarchical master property |
+| 23 | businessServerClass | string | `""` | Business server class name |
+| 24 | businessServerEvents | string | `"OnAllEvents"` | Business server events |
+| 25 | scriptName | string | `""` | Script name |
+| 26 | listFormOperationsStr | string | `""` | List form operations |
+| 27 | editFormOperationsStr | string | `""` | Edit form operations |
+| 28 | expandOperations | string | `"False"` | Expand operations |
+| 29 | accessType | string | `"none"` | Access type: none, this, thisAndDetails, all |
+| 30 | disableAllRightChecks | bool | `false` | Disable all right checks |
+| 31 | auditEnabled | bool | `false` | Enable audit for class |
+| 32 | addAuditFields | bool | `false` | Add audit fields |
+| 33 | useDefaultView | bool | `false` | Use default view |
+| 34 | insertAudit | bool | `false` | Audit inserts |
+| 35 | insertAuditViewName | string | `"AuditView"` | Insert audit view name |
+| 36 | deleteAudit | bool | `false` | Audit deletes |
+| 37 | deleteAuditViewName | string | `"AuditView"` | Delete audit view name |
+| 38 | updateAudit | bool | `false` | Audit updates |
+| 39 | updateAuditViewName | string | `"AuditView"` | Update audit view name |
+| 40 | selectAudit | bool | `false` | Audit selects |
+| 41 | selectAuditViewName | string | `"AuditView"` | Select audit view name |
+| 42 | formUrl | string | `""` | Form URL |
+| 43 | writeMode | string | `"Synchronous"` | Write mode |
+| 47 | auditWinServiceUrl | string | `""` | Audit Windows service URL |
+| 48 | writeSessions | bool | `false` | Write sessions |
+| 49 | attributes | List\<AttributeYamlModel\> | `[]` | Class attributes |
+| 50 | methods | List\<MethodYamlModel\> | `[]` | Class methods |
+| 51 | formViews | List\<FormViewYamlModel\> | `[]` | Form-view mappings |
+| 52 | classStorageTypes | List\<ClassStorageTypeYamlModel\> | `[]` | Storage type definitions |
+
+> **Note:** The class has **no `nameStr` field**. The business key is `name` only. (Compare with `inheritances/*.yml` and `realizations/*.yml`, where `nameStr` is legitimately present.)
 
 ## AttributeYamlModel
 
@@ -94,20 +95,31 @@ Defines a property/field of a class.
 | 2 | type | string | `""` | .NET type name |
 | 3 | modifier | string | `"Public"` | Access modifier |
 | 4 | description | string | `""` | Description |
-| 5 | notStored | bool | `false` | Not stored in DB |
-| 6 | pbCustomAttributes | bool | `true` | Custom attributes |
-| 7 | stored | bool | `true` | Is stored |
-| 8 | defaultValue | string | `""` | Default value expression |
-| 9 | dataObjectType | string | `""` | Data object type |
-| 10 | typeName | string | `""` | Type name |
-| 11 | typeInfo | string | `""` | Type info |
-| 12 | order | int | `0` | Display order (порядковый номер, `Attribute.OrderNum`) |
-| 13 | isOrder | bool | `false` | Флаг сортировки: по этому атрибуту объекты класса упорядочиваются в DetailArray (`Attribute.Order`). Имя `isOrder`, т.к. `order` занят порядковым номером |
-| 14 | isNullable | bool | `false` | Nullable |
-| 14 | isPrimaryKey | bool | `false` | Primary key |
-| 15 | hint | string | `""` | Hint text |
-| 16 | storage | string | `""` | Storage name |
-| 17 | publishName | string | `""` | OData publish name |
+| 5 | pbCustomAttributes | bool | `true` | Custom attributes |
+| 6 | stored | bool | `true` | Is stored (set `false` for non-persisted attributes) |
+| 7 | defaultValue | string | `""` | Default value expression |
+| 8 | dataObjectType | string | `""` | Data object type |
+| 9 | typeInfo | string | `""` | Type info |
+| 10 | order | int | `0` | Display order (порядковый номер, `Attribute.OrderNum`) |
+| 11 | isNullable | bool | `false` | Nullable |
+| 12 | autoincrement | bool | `false` | Auto-increment flag |
+| 13 | hint | string | `""` | Hint text |
+| 14 | storage | string | `""` | Storage name (column) |
+| 15 | publishName | string | `""` | OData publish name |
+| 16 | caption | string | `""` | Display caption |
+| 17 | dataServiceExpression | List\<DataServiceCustomizerYamlModel\> | `[]` | DataService expression entries |
+| 18 | isOrder | bool | `false` | Флаг сортировки: по этому атрибуту объекты класса упорядочиваются в DetailArray (`Attribute.Order`). Имя `isOrder`, т.к. `order` занят порядковым номером |
+
+> **Note:** There is **no `notStored`** field (use `stored: false`) and **no `isPrimaryKey`** field. A non-persisted attribute is expressed as `stored: false`.
+
+### DataServiceCustomizerYamlModel
+
+Nested entry of `Attribute.dataServiceExpression` (DataServiceExpression / `dataServiceExpression`).
+
+| # | Property | Type | Default | Description |
+|---|----------|------|---------|-------------|
+| 1 | dataServiceName | string | `""` | DataService name |
+| 2 | data | string | `""` | Customization data |
 
 ## MethodYamlModel
 
@@ -128,10 +140,12 @@ Maps a form to a view for CRUD operations.
 |---|----------|------|---------|-------------|
 | 1 | name | string | `""` | Form name |
 | 2 | viewName | string | `""` | Referenced view name |
-| 3 | editFormOperationsStr | string | `""` | Edit form operations |
-| 4 | hierarchicalMaster | string | `""` | Hierarchical master |
-| 5 | propertyLookupStr | string | `""` | Property lookup string |
-| 6 | listFormOperationsStr | string | `""` | List form operations |
+| 3 | viewClassName | string | `""` | Name of the data class that owns the referenced View (a FormView points at the View of its data class, not its own form class; stored for precise View resolution on deserialization) |
+| 4 | editFormOperationsStr | string | `""` | Edit form operations |
+| 5 | hierarchicalMaster | string | `""` | Hierarchical master |
+| 6 | propertyLookupStr | string | `""` | Property lookup string |
+| 7 | listFormOperationsStr | string | `""` | List form operations |
+| 8 | dataObjectTypes | List\<DataObjectTypeEntryYamlModel\>? | null | Data object type entries |
 
 ## ViewYamlModel — classes/{Name}/views/{ViewName}.yml
 
@@ -158,11 +172,11 @@ details:
 | 3 | path | string | `""` | Form layout path |
 | 4 | visible | bool | `true` | Is visible |
 | 5 | isMaster | bool | `false` | Is master reference |
-| 6 | lookupType | string | `"standard"` | Lookup type: "standard", "default", or other |
+| 6 | lookupType | string | `"default"` | Lookup type (commonly `"default"`; `"standard"` also appears in some archives) |
 | 7 | masterPropertyName | string | `""` | Master property name |
 | 8 | masterCustomizationString | string | `""` | Master customization |
 
-**LookupType values:** `"standard"` (default, omitted if matching), `"default"` (commonly seen in real archives), and potentially other custom values. Both `"standard"` and `"default"` are valid.
+**LookupType values:** the model default is `"default"` (omitted when matching). `"standard"` also appears in real archives; both are accepted on read.
 
 **Master chain property names:** The `name` field supports dot-separated navigation paths:
 - `Тип` — direct master reference (has `isMaster: true`)

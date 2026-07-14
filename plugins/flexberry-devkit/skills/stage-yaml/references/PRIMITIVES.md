@@ -2,14 +2,15 @@
 
 ## Overview
 
-Diagram primitives are visual elements placed on UML diagrams. Each primitive has a short `type` name used in YAML. Primitives fall into two structural categories:
+Diagram primitives are visual elements placed on UML diagrams. Each primitive has a short `type` name used in YAML. The category is determined by the C# base class of the primitive. There are **three** structural categories:
 
-- **Rect** — positioned with `x`, `y`, `width`, `height`. Represent standalone visual elements.
-- **Connector** — positioned with `startPrimitive`, `endPrimitive`, `points`. Represent lines/links between elements.
+- **Rect** — positioned with scalar `position: "X, Y"` and `size: "W, H"`. Standalone visual elements (boxes).
+- **Connector** — positioned with a list of scalar waypoints `points: ["X, Y", ...]`. Endpoints are encoded inside `caseName` (no `startPrimitive`/`endPrimitive` fields). Represent lines/links.
+- **Information** — no geometry: only `type`, `caseName`, and (when non-default) DrawStyle fields. Spacing/marker elements.
 
-Both types use `caseName` for identification and cross-referencing. Extra type-specific properties are captured in the `properties` dictionary via reflection.
+All primitives use `caseName` for identification. There is **no `properties` dictionary** — the model carries only `type`, `caseName`, `position`, `size`, `points`, `font`, `textColor`, `fillColor`, `penColor`, `folded` (see DIAGRAMS.md).
 
-## Class Diagram (CAD) — 20 Types
+## Class Diagram (CAD) — 19 Types
 
 | Type Name | Category | caseName Links To | Notes |
 |-----------|----------|-------------------|-------|
@@ -33,7 +34,7 @@ Both types use `caseName` for identification and cross-referencing. Extra type-s
 | `TemplateClass` | Rect | — | Parameterized/template class. |
 | `ObjectAssociation` | Connector | — | Object-level association. |
 
-## Activity Diagram (AD) — 14 Types
+## Activity Diagram (AD) — 13 Types
 
 | Type Name | Category | Notes |
 |-----------|----------|-------|
@@ -118,8 +119,8 @@ Both types use `caseName` for identification and cross-referencing. Extra type-s
 |-----------|----------|-------|
 | `Note` | Rect | Comment/note box. |
 | `NoteConnector` | Connector | Line connecting note to element. |
-| `VerticalSpace` | Rect | Vertical spacing element. |
-| `ConnectorPoint` | Rect | Intermediate connector point. |
+| `VerticalSpace` | Information | Vertical spacing element (no geometry). |
+| `ConnectorPoint` | Information | Intermediate connector point (no geometry). |
 
 ## Type Resolution
 

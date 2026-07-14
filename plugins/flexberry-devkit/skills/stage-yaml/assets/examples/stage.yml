@@ -3,11 +3,10 @@ name: MyProductStage
 company: MyCompany
 product: MyProduct
 dataObjectNameSpace: MyCompany.MyProduct.Objects
-sourceCodeCSPath: ./src
 sqlPath: ./sql
 defaultBaseClass: DataObject
 defaultDetailArrayClass: DetailArray
-connectionString: Server=localhost;Database=MyDB;Trusted_Connection=true
+mssqlConnectionString: Server=localhost;Database=MyDB;Trusted_Connection=true
 auditEnabled: true
 # Omitted defaults: description="", copyright="", version="",
 #   oracleConnectionString="", postgreConnectionString="",

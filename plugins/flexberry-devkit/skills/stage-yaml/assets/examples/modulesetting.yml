@@ -1,3 +1,0 @@
-# modulesettings/AdditionalScripts.yml — Module settings example
-moduleSettingTypeName: AdditionalScripts
-valueXML: <AdditionalScripts><PreScript></PreScript><PostScript></PostScript><IsRightsDatabaseLocal>true</IsRightsDatabaseLocal></AdditionalScripts>

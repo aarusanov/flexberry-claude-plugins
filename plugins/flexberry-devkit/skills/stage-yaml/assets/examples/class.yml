@@ -1,9 +1,7 @@
 # classes/Клиент/class.yml — Full class with attributes, methods, form views
 name: Клиент
-nameStr: Клиент
 stereotype: implementation
 description: Класс клиента
-stored: true              # Default, could be omitted
 storage: КЛИЕНТ
 publishName: Клиент
 packet: Данные
@@ -17,7 +15,7 @@ attributes:
     isNullable: true
   - name: Email
     type: string
-    notStored: true
+    stored: false          # Non-persisted attribute (there is no `notStored` field)
   - name: Баланс
     type: decimal
     defaultValue: "0"
@@ -32,8 +30,9 @@ formViews:
     viewName: КлиентE
   - name: КлиентL
     viewName: КлиентL
-# Omitted defaults: trim=true, autoAltered=true, pbCustomAttributes=true,
+# Note: there is NO `nameStr` field on a class (business key is `name` only).
+# Omitted defaults: stored=true, trim=true, autoAltered=true, pbCustomAttributes=true,
 #   pbMembers=true, pbGetViewsForForm=true, standartDesktop=true,
 #   businessServerEvents="OnAllEvents", accessType="none",
 #   writeMode="Synchronous", expandOperations="False",
-#   and many more boolean flags defaulting to false
+#   and many more boolean flags defaulting to false.

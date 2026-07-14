@@ -11,8 +11,6 @@ description: >
 
 # Flexberry Stage YAML (.fdy) Skill
 
-> **Canonical reference.** This skill is the source of truth for the Stage YAML / `.fdy` format. The `validate-stage` skill loads schema files from this skill's `references/` directory during its fix→validate loop.
-
 ## Overview
 
 The `.fdy` (Flexberry Designer YAML) format is a **ZIP archive** containing YAML files that represent the complete metadata of a Flexberry Designer Stage. Each entity is stored in its own file to minimize git merge conflicts. Entities reference each other by **business keys** (string names), never by GUIDs.
@@ -25,10 +23,9 @@ The C# implementation lives in `STORM.NET Case Tool plugin/Repository/YamlSerial
 manifest.yml                                # Archive metadata
 stage.yml                                   # Stage root properties
 type-maps/cs.yml                            # C# type map
-type-maps/sql.yml                           # SQL Server type map
+type-maps/mssql.yml                         # MS SQL Server type map
 type-maps/oracle.yml                        # Oracle type map
 type-maps/postgre.yml                       # PostgreSQL type map
-additional-settings.yml                     # Plugin settings (optional)
 classes/{ClassName}/class.yml               # Class definition
 classes/{ClassName}/views/{ViewName}.yml    # Individual view
 classes/{ClassName}/data-object-types.yml   # Data object types (optional)
@@ -43,8 +40,8 @@ systems/{SystemName}/filelinks/{Name}.yml
 systems/{SystemName}/diagramlinks/{Name}.yml
 typedefs/{Name}.yml
 controltypes/{Name}.yml
-modulesettings/{ModuleSettingTypeName}.yml
 users/{userId}.yml
+externals/{folder}/...                      # Nested external stages (optional)
 ```
 
 ## Business Keys Table
@@ -52,7 +49,7 @@ users/{userId}.yml
 | Entity | File Path Pattern | Business Key |
 |--------|-------------------|--------------|
 | Stage | `stage.yml` | `Name` |
-| Class | `classes/{Name}/class.yml` | `Name` or `NameStr` |
+| Class | `classes/{Name}/class.yml` | `Name` |
 | View | `classes/{Name}/views/{ViewName}.yml` | `Name` (within class) |
 | Association | `associations/{Start}-{End}-{SRole}-{ERole}.yml` | StartClassName + EndClassName + StartRole + EndRole |
 | Aggregation | Same as Association (Type field = "Aggregation") | Same as Association |
@@ -60,10 +57,9 @@ users/{userId}.yml
 | Realization | `realizations/{Parent}-{Child}.yml` | ParentClassName + ChildClassName |
 | System | `systems/{Name}/system.yml` | `Name` |
 | Diagram | `systems/{Sys}/diagrams/{Name}.yml` | `Name` (within system) |
-| TypeMap | `type-maps/{technology}.yml` | Technology: cs, sql, oracle, postgre |
+| TypeMap | `type-maps/{technology}.yml` | Technology: cs, mssql, oracle, postgre |
 | TypeDefinition | `typedefs/{Name}.yml` | `Name` |
 | ControlType | `controltypes/{Name}.yml` | `Name` |
-| ModuleSetting | `modulesettings/{TypeName}.yml` | `ModuleSettingTypeName` |
 | FileLink | `systems/{Sys}/filelinks/{Name}.yml` | `Name` (within system) |
 | DiagramLink | `systems/{Sys}/diagramlinks/{Name}.yml` | `Name` (within system) |
 
@@ -79,7 +75,7 @@ All references between entities use **string names**, never GUIDs:
 - FormView.ViewName: resolved by iterating `cls.Views`
 - Diagram primitives: `StartPrimitive`, `EndPrimitive` → resolved via CaseName dictionary
 
-**Deserialization order** (critical for reference resolution): TypeMaps → AdditionalSettings → TypeDefinitions → ControlTypes → **Classes (all first)** → Associations → Inheritances → Realizations → Systems → ModuleSettings → Users.
+**Deserialization order** (critical for reference resolution): TypeMaps → TypeDefinitions → ControlTypes → **Classes (all first)** → Associations → Inheritances → Realizations → Systems → Users.
 
 ## Omit Defaults Policy
 
@@ -110,7 +106,7 @@ Common defaults from C# models:
 | `StartRoleAccessModifier`, `EndRoleAccessModifier` | `"Public"` |
 | `Visible` (view property, detail) | `true` |
 | `IsMaster` | `false` |
-| `LookupType` | `"standard"` |
+| `LookupType` | `"default"` |
 | `AuditEnabled` | `false` |
 | `IsAuditDatabaseLocal` | `true` |
 
@@ -121,7 +117,6 @@ Common defaults from C# models:
 ```yaml
 # classes/Класс1/class.yml
 name: Класс1
-nameStr: Класс1
 stereotype: implementation
 stored: false        # Non-default (default is true)
 attributes:
@@ -147,7 +142,6 @@ Classes in Flexberry have special stereotypes that define their role:
 **Important:** Form stereotypes use guillemet quotes `«»` (not regular quotes). A form class like `ОборудованиеE` with stereotype `«editform»` typically has:
 ```yaml
 name: ОборудованиеE
-nameStr: ОборудованиеE
 stereotype: «editform»
 formViews:
   - name: editview
@@ -231,7 +225,7 @@ These enums are serialized as **lowercase camelCase strings** (via naming conven
 
 | When working on... | Read this file |
 |--------------------|---------------|
-| manifest.yml, stage.yml, type-maps, additional-settings | `references/SCHEMA.md` |
+| manifest.yml, stage.yml, type-maps, users, externals, typedefs, controltypes | `references/SCHEMA.md` |
 | class.yml, views, attributes, methods, form-views, data-object-types, property-lookup, containers | `references/CLASS_SCHEMA.md` |
 | associations, aggregations, inheritances, realizations | `references/RELATIONS.md` |
 | systems, diagrams, caseName mechanism, primitive resolution | `references/DIAGRAMS.md` |
@@ -251,7 +245,7 @@ When validating a .fdy archive, check:
 - [ ] No inheritance cycles
 - [ ] Enum values are valid (writeMode, accessType, accessModifier)
 - [ ] Diagram primitive `caseName` references resolve to existing classes
-- [ ] Diagram connector `startPrimitive`/`endPrimitive` resolve within the diagram
+- [ ] Diagram connector endpoints (encoded in `caseName`) resolve to primitives within the same diagram
 
 ## Common Operations
 
@@ -274,7 +268,7 @@ When validating a .fdy archive, check:
 ### Add a Class
 
 1. Create directory `classes/{ClassName}/`
-2. Create `class.yml` with `name`, `nameStr`, and non-default properties only
+2. Create `class.yml` with `name` and non-default properties only
 3. If views needed: create `classes/{ClassName}/views/{ViewName}.yml`
 4. Ensure `stored` defaults to `true` — only include if `false`
 

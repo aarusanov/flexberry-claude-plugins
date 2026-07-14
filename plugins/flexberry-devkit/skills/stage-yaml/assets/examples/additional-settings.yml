@@ -1,8 +1,0 @@
-# additional-settings.yml — Plugin settings
-settings:
-  - key: GenerationLanguage
-    value: CSharp
-  - key: ORMGenerator
-    value: Enabled
-  - key: EmberGenerator
-    value: Enabled

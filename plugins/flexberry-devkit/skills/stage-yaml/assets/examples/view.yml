@@ -9,5 +9,5 @@ properties:
   - name: Баланс
     caption: Баланс
 # Omitted defaults for properties: visible=true, isMaster=false,
-#   lookupType="standard", path="", masterPropertyName="",
+#   lookupType="default", path="", masterPropertyName="",
 #   masterCustomizationString=""
