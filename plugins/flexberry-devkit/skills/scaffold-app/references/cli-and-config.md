@@ -1,6 +1,6 @@
-# CLI and config reference — flexberry-appscaffolding
+# CLI and config reference — scaffold-app
 
-Reference for the `GenConfig.fdg` AppScaffolding section, `flexberry` CLI flags, and output layout. Used by the `flexberry-appscaffolding` skill.
+Reference for the `GenConfig.fdg` AppScaffolding section, `flexberry` CLI flags, and output layout. Used by the `scaffold-app` skill.
 
 ## AppScaffolding section in GenConfig.fdg
 

@@ -11,6 +11,8 @@ description: >
 
 # Flexberry Stage YAML (.fdy) Skill
 
+> **Canonical reference.** This skill is the source of truth for the Stage YAML / `.fdy` format. The `validate-stage` skill loads schema files from this skill's `references/` directory during its fix→validate loop.
+
 ## Overview
 
 The `.fdy` (Flexberry Designer YAML) format is a **ZIP archive** containing YAML files that represent the complete metadata of a Flexberry Designer Stage. Each entity is stored in its own file to minimize git merge conflicts. Entities reference each other by **business keys** (string names), never by GUIDs.

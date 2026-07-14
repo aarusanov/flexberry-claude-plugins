@@ -23,7 +23,7 @@ The `flexberry` CLI does all the heavy lifting (downloading packages, extracting
 - The user asks to "run AppScaffolding", "generate frontend and backend from templates", "download the Flexberry templates", or "init from template".
 - A stage is configured and you need to turn it into a running application skeleton.
 
-Do **not** use this skill to author or validate Stage YAML metadata — that is `flexberry-stage-yaml` / `flexberry-validate-stage`.
+Do **not** use this skill to author or validate Stage YAML metadata — that is `stage-yaml` / `validate-stage`.
 
 ## Prerequisites
 

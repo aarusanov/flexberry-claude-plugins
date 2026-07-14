@@ -6,7 +6,7 @@ description: >
   `flexberry` application with a `.fdg` config (`GenerationItems.Validate=true`
   + `YamlMetadataPath`) until no Errors remain. Applies after AI-generated or
   hand-edited YAML, before generation. Not for authoring new metadata from
-  scratch — use the flexberry-stage-yaml skill for that.
+  scratch — use the stage-yaml skill for that.
 ---
 
 # validate-stage
@@ -21,7 +21,7 @@ The `flexberry` application is already built and installed in the environment �
 - After AI-generated or hand-edited YAML, before handing off to code generation.
 - The user asks to "validate", "check", or "fix errors in" Flexberry YAML metadata.
 
-Do **not** use this skill to author metadata from scratch — that is the `flexberry-stage-yaml` skill. This skill corrects existing files against the validator's rules.
+Do **not** use this skill to author metadata from scratch — that is the `stage-yaml` skill. This skill corrects existing files against the validator's rules.
 
 ## Errors vs. Warnings (critical)
 
@@ -86,7 +86,7 @@ The full rule set the validator applies is summarized in `references/fix-playboo
 
 5. **Group** the parsed Errors by `file` + problem type (cluster by the `{property}` and the leading cue of `{message}` — see `references/fix-playbook.md`). Fixing one cluster usually resolves several lines at once.
 
-6. **Load the relevant schema before editing.** From `.claude/skills/flexberry-stage-yaml/references/`:
+6. **Load the relevant schema before editing.** From `../stage-yaml/references/`:
 
    | Editing… | Load |
    |----------|------|
@@ -97,7 +97,7 @@ The full rule set the validator applies is summarized in `references/fix-playboo
 
    Always read the matching reference before touching a `.yml` file.
 
-7. **Apply fixes** per `references/fix-playbook.md`. Edit YAML in place (preserve UTF-8 no-BOM, LF line endings, camelCase keys, omit-defaults — see `flexberry-stage-yaml` skill).
+7. **Apply fixes** per `references/fix-playbook.md`. Edit YAML in place (preserve UTF-8 no-BOM, LF line endings, camelCase keys, omit-defaults — see `stage-yaml` skill).
 
 8. **Re-run** the application (step 2). Repeat until `Результат: VALID`.
 

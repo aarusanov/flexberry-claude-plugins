@@ -52,4 +52,4 @@ Map a problem (by `property` path + the leading cue of the `message`) → concre
 
 ## Cues not in this table
 
-If a message does not match any row, re-read the schema reference for the file/property and the `flexberry-stage-yaml` skill. Do **not** silence an unknown Error by deletion — leave it and report it to the user with the raw line.
+If a message does not match any row, re-read the schema reference for the file/property and the `stage-yaml` skill. Do **not** silence an unknown Error by deletion — leave it and report it to the user with the raw line.
