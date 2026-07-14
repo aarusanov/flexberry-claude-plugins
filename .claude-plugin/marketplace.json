@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "flexberry-claude-plugins",
+  "description": "Flexberry Claude Code plugins — author, validate, and scaffold Flexberry applications from Stage YAML metadata",
+  "owner": { "name": "Flexberry PLATFORM" },
+  "plugins": [
+    {
+      "name": "flexberry-devkit",
+      "description": "Flexberry development toolkit — author, validate, and scaffold Flexberry Stage YAML metadata and applications",
+      "author": { "name": "Flexberry PLATFORM" },
+      "category": "development",
+      "source": "./plugins/flexberry-devkit",
+      "homepage": "https://github.com/Flexberry/flexberry-claude-plugins"
+    }
+  ]
+}

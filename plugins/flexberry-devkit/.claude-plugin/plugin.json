@@ -1,0 +1,10 @@
+{
+  "name": "flexberry-devkit",
+  "description": "Flexberry development toolkit — author, validate, and scaffold Flexberry Stage YAML metadata and applications",
+  "version": "0.1.0",
+  "author": { "name": "Flexberry PLATFORM" },
+  "homepage": "https://github.com/Flexberry/flexberry-claude-plugins",
+  "repository": "https://github.com/Flexberry/flexberry-claude-plugins",
+  "license": "MIT",
+  "keywords": ["flexberry", "stage-yaml", "fdy", "scaffolding", "low-code", "dotnet", "nextjs"]
+}
