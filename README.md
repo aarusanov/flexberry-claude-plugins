@@ -19,16 +19,23 @@ Add the marketplace, then install a plugin:
 /plugin install flexberry-devkit@flexberry-claude-plugins
 ```
 
-## Prerequisites
-
-- The **`flexberry` CLI** on `PATH` (`flexberry --version`) for skills that drive validation or code generation. See each plugin's README for its specific requirements.
-
 ## Repository layout
 
+This is a Claude Code plugin marketplace. The marketplace itself is defined by `.claude-plugin/marketplace.json`; each plugin lives in its own directory under `plugins/`.
+
 ```
-.claude-plugin/marketplace.json     marketplace manifest (lists all plugins)
-plugins/<plugin>/                   one directory per plugin (skills, docs, manifest)
+flexberry-claude-plugins/
+├── .claude-plugin/
+│   └── marketplace.json            marketplace manifest — name, owner, and the plugins[] list
+├── plugins/
+│   └── flexberry-devkit/           one directory per plugin
+│       ├── .claude-plugin/
+│       │   └── plugin.json         plugin manifest — name, version, description, author, license
+│       └── skills/
+└── README.md                       this file — marketplace overview
 ```
+
+To add a new plugin: create `plugins/<name>/` with a `.claude-plugin/plugin.json` and a `skills/` directory, then register it in `marketplace.json` via its `source` path (e.g. `"./plugins/<name>"`).
 
 ## License
 
